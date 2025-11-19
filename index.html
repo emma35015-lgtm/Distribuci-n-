@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribución de Poisson - Aprendizaje Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">Matemáticas Interactivas</div>
+            <div class="nav-links">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#teoria" class="nav-link">Teoría</a>
+                <a href="#visualizacion" class="nav-link">Visualización</a>
+                <a href="#actividad" class="nav-link">Actividad</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Distribución de Poisson</h1>
+                <p class="hero-subtitle">
+                    Descubre una de las distribuciones de probabilidad más fascinantes 
+                    para modelar eventos raros pero importantes en el mundo real.
+                </p>
+                <button class="cta-button" onclick="scrollToSection('teoria')">
+                    Explorar la Teoría
+                    <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+        </div>
+    </section>
+
+    <!-- Theory Section -->
+    <section id="teoria" class="theory-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>¿Qué es la Distribución de Poisson?</h2>
+                <p class="section-subtitle">
+                    Una herramienta matemática para modelar la probabilidad de eventos raros en un intervalo de tiempo o espacio dado.
+                </p>
+            </div>
+
+            <div class="theory-grid">
+                <!-- Concept Card 1 -->
+                <div class="concept-card">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18M8 15l4-4 4 4M8 9l4-4 4 4"/>
+                        </svg>
+                    </div>
+                    <h3>Definición</h3>
+                    <p>
+                        La distribución de Poisson modela la probabilidad de que ocurra un número específico 
+                        de eventos en un intervalo de tiempo o espacio, cuando estos eventos ocurren 
+                        de manera independiente y a una tasa constante.
+                    </p>
+                </div>
+
+                <!-- Concept Card 2 -->
+                <div class="concept-card">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2v20M2 12h20"/>
+                        </svg>
+                    </div>
+                    <h3>Parámetro λ (Lambda)</h3>
+                    <p>
+                        El parámetro λ representa la tasa promedio de ocurrencia del evento en el 
+                        intervalo dado. Es el valor esperado de la distribución y también su varianza.
+                    </p>
+                </div>
+
+                <!-- Concept Card 3 -->
+                <div class="concept-card">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Aplicaciones</h3>
+                    <p>
+                        Se utiliza para modelar llamadas telefónicas por minuto, accidentes de tráfico 
+                        por día, defectos en productos, llegadas de clientes a una tienda, y más.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Formula Section -->
+            <div class="formula-section">
+                <h3>La Fórmula de Poisson</h3>
+                <div class="formula-container">
+                    <div class="formula">
+                        P(X = k) = (λᵏ × e^(-λ)) / k!
+                    </div>
+                    <div class="formula-explanation">
+                        <p><strong>Donde:</strong></p>
+                        <ul>
+                            <li><strong>X:</strong> Variable aleatoria que representa el número de eventos</li>
+                            <li><strong>k:</strong> Número específico de eventos que queremos calcular</li>
+                            <li><strong>λ:</strong> Tasa promedio de ocurrencia (parámetro)</li>
+                            <li><strong>e:</strong> Constante matemática aproximada a 2.718</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Visualization Section -->
+    <section id="visualizacion" class="visualization-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explorador Interactivo</h2>
+                <p class="section-subtitle">
+                    Ajusta el valor de λ y observa cómo cambia la distribución de Poisson
+                </p>
+            </div>
+
+            <div class="visualization-card">
+                <div class="visualization-content">
+                    <div class="chart-container">
+                        <canvas id="poissonChart"></canvas>
+                    </div>
+                    <div class="controls-section">
+                        <div class="control-group">
+                            <label for="lambdaSlider">Parámetro λ (Lambda)</label>
+                            <div class="slider-container">
+                                <input type="range" id="lambdaSlider" min="0.5" max="15" value="5" step="0.5" class="slider">
+                                <div class="slider-value">
+                                    <span id="lambdaValue">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-group">
+                            <div class="stat-item">
+                                <span class="stat-label">Media (μ):</span>
+                                <span class="stat-value" id="meanValue">5.0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Varianza (σ²):</span>
+                                <span class="stat-value" id="varianceValue">5.0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Desviación Estándar (σ):</span>
+                                <span class="stat-value" id="stdValue">2.24</span>
+                            </div>
+                        </div>
+
+                        <div class="probability-info">
+                            <h4>Probabilidad de Eventos</h4>
+                            <div class="probability-item">
+                                <span>P(X = 0):</span>
+                                <span class="prob-value" id="probZero">0.67%</span>
+                            </div>
+                            <div class="probability-item">
+                                <span>P(X = λ):</span>
+                                <span class="prob-value" id="probLambda">17.54%</span>
+                            </div>
+                            <div class="probability-item">
+                                <span>P(X ≤ λ):</span>
+                                <span class="prob-value" id="probCumulative">62.81%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Section -->
+    <section id="actividad" class="activity-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Actividad Práctica</h2>
+                <p class="section-subtitle">
+                    ¡Pon a prueba tus conocimientos con problemas reales!
+                </p>
+            </div>
+
+            <div class="activity-grid">
+                <!-- Problem 1 -->
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-number">1</div>
+                        <h3>Centro de Llamadas</h3>
+                    </div>
+                    <div class="problem-content">
+                        <p>
+                            Un centro de llamadas recibe en promedio <strong>12 llamadas por hora</strong>. 
+                            ¿Cuál es la probabilidad de recibir exactamente <strong>8 llamadas</strong> 
+                            en una hora específica?
+                        </p>
+                        <div class="input-group">
+                            <label for="answer1">Tu respuesta (%):</label>
+                            <input type="number" id="answer1" placeholder="Ejemplo: 15.2" step="0.1" min="0" max="100">
+                            <button onclick="checkAnswer(1, 8, 12, 'Un centro de llamadas recibe en promedio 12 llamadas por hora. La probabilidad de recibir exactamente 8 llamadas es aproximadamente 8.3%')" class="check-btn">
+                                Verificar
+                            </button>
+                        </div>
+                        <div id="result1" class="result"></div>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-number">2</div>
+                        <h3>Control de Calidad</h3>
+                    </div>
+                    <div class="problem-content">
+                        <p>
+                            Una fábrica produce textiles con un promedio de <strong>2 defectos por metro</strong>. 
+                            ¿Cuál es la probabilidad de encontrar <strong>3 o menos</strong> defectos 
+                            en un metro de tela?
+                        </p>
+                        <div class="input-group">
+                            <label for="answer2">Tu respuesta (%):</label>
+                            <input type="number" id="answer2" placeholder="Ejemplo: 85.7" step="0.1" min="0" max="100">
+                            <button onclick="checkAnswer(2, '≤3', 2, 'Con λ=2, la probabilidad de encontrar 3 o menos defectos es aproximadamente 85.9%')" class="check-btn">
+                                Verificar
+                            </button>
+                        </div>
+                        <div id="result2" class="result"></div>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-number">3</div>
+                        <h3>Tráfico Vehicular</h3>
+                    </div>
+                    <div class="problem-content">
+                        <p>
+                            En una intersección se registran en promedio <strong>6 accidentes por mes</strong>. 
+                            ¿Cuál es la probabilidad de tener <strong>más de 10</strong> accidentes 
+                            en un mes determinado?
+                        </p>
+                        <div class="input-group">
+                            <label for="answer3">Tu respuesta (%):</label>
+                            <input type="number" id="answer3" placeholder="Ejemplo: 2.1" step="0.1" min="0" max="100">
+                            <button onclick="checkAnswer(3, '>10', 6, 'Con λ=6, la probabilidad de tener más de 10 accidentes es aproximadamente 2.3%')" class="check-btn">
+                                Verificar
+                            </button>
+                        </div>
+                        <div id="result3" class="result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="score-section">
+                <div class="score-card">
+                    <h3>Resumen de tu Desempeño</h3>
+                    <div class="score-stats">
+                        <div class="score-item">
+                            <span class="score-label">Problemas Correctos:</span>
+                            <span class="score-value" id="correctCount">0 / 3</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Porcentaje de Éxito:</span>
+                            <span class="score-value" id="successPercentage">0%</span>
+                        </div>
+                    </div>
+                    <button id="resetActivity" class="reset-btn">Intentar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MiniMax Agent - Aprendizaje Interactivo de Matemáticas</p>
+            <p>Diseñado para mejorar la comprensión de conceptos estadísticos</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
